@@ -1,0 +1,38 @@
+package es.personal.recordatorios.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Paleta propia (índigo/turquesa) usada cuando el dispositivo no ofrece color dinámico.
+val PrimaryLight = Color(0xFF3D5BA9)
+val OnPrimaryLight = Color(0xFFFFFFFF)
+val PrimaryContainerLight = Color(0xFFDAE2FF)
+val OnPrimaryContainerLight = Color(0xFF001848)
+val SecondaryLight = Color(0xFF00696E)
+val OnSecondaryLight = Color(0xFFFFFFFF)
+val SecondaryContainerLight = Color(0xFF9CF0F5)
+val OnSecondaryContainerLight = Color(0xFF002022)
+val TertiaryLight = Color(0xFF7A5192)
+val BackgroundLight = Color(0xFFFAF8FF)
+val SurfaceLight = Color(0xFFFAF8FF)
+val SurfaceVariantLight = Color(0xFFE1E2EC)
+val OnSurfaceVariantLight = Color(0xFF44464F)
+val ErrorLight = Color(0xFFBA1A1A)
+val ErrorContainerLight = Color(0xFFFFDAD6)
+val OnErrorContainerLight = Color(0xFF410002)
+
+val PrimaryDark = Color(0xFFB2C5FF)
+val OnPrimaryDark = Color(0xFF002B74)
+val PrimaryContainerDark = Color(0xFF21428F)
+val OnPrimaryContainerDark = Color(0xFFDAE2FF)
+val SecondaryDark = Color(0xFF80D4D9)
+val OnSecondaryDark = Color(0xFF00373A)
+val SecondaryContainerDark = Color(0xFF004F53)
+val OnSecondaryContainerDark = Color(0xFF9CF0F5)
+val TertiaryDark = Color(0xFFE7B8FF)
+val BackgroundDark = Color(0xFF121318)
+val SurfaceDark = Color(0xFF121318)
+val SurfaceVariantDark = Color(0xFF44464F)
+val OnSurfaceVariantDark = Color(0xFFC5C6D0)
+val ErrorDark = Color(0xFFFFB4AB)
+val ErrorContainerDark = Color(0xFF93000A)
+val OnErrorContainerDark = Color(0xFFFFDAD6)

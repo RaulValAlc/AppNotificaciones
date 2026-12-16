@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="es">
+    <string name="app_name">Recordatorios</string>
+
+    <!-- Notificaciones -->
+    <string name="channel_reminders_name">Recordatorios</string>
+    <string name="channel_reminders_description">Avisos de tus recordatorios a la hora programada</string>
+    <string name="notification_late">Aviso atrasado · programado para %1$s</string>
+    <string name="notification_action_done">Hecho</string>
+    <string name="notification_action_snooze_5">Posponer 5 min</string>
+    <string name="notification_action_snooze_more">Posponer…</string>
+
+    <!-- Fechas -->
+    <string name="date_today">Hoy</string>
+    <string name="date_tomorrow">Mañana</string>
+    <string name="date_yesterday">Ayer</string>
+    <string name="date_time_format">%1$s, %2$s</string>
+    <string-array name="weekday_short">
+        <item>Lun</item>
+        <item>Mar</item>
+        <item>Mié</item>
+        <item>Jue</item>
+        <item>Vie</item>
+        <item>Sáb</item>
+        <item>Dom</item>
+    </string-array>
+    <string-array name="weekday_initial">
+        <item>L</item>
+        <item>M</item>
+        <item>X</item>
+        <item>J</item>
+        <item>V</item>
+        <item>S</item>
+        <item>D</item>
+    </string-array>
+
+    <!-- Repetición -->
+    <string name="repeat_once">Una vez</string>
+    <string name="repeat_daily">Todos los días</string>
+    <string name="repeat_weekly">Todas las semanas</string>
+    <string name="repeat_monthly">Todos los meses</string>
+    <string name="repeat_yearly">Todos los años</string>
+    <string name="repeat_custom">Días concretos</string>
+    <string name="repeat_desc_weekly">Cada %1$s</string>
+    <string name="repeat_desc_monthly">Cada mes, el día %1$d</string>
+    <string name="repeat_desc_yearly">Cada año, el %1$s</string>
+    <string name="repeat_desc_weekdays">De lunes a viernes</string>
+    <string name="repeat_desc_weekend">Fines de semana</string>
+    <string name="repeat_monthly_short_months_hint"> (el último día en los meses más cortos)</string>
+
+    <!-- Lista -->
+    <string name="action_new_reminder">Nuevo</string>
+    <string name="section_pending">Próximos</string>
+    <string name="section_disabled">Desactivados</string>
+    <string name="section_completed">Completados</string>
+    <string name="status_completed">Completado</string>
+    <string name="status_disabled">Desactivado</string>
+    <string name="status_snoozed_until">Pospuesto hasta las %1$s</string>
+    <string name="cd_toggle_reminder">Activar o desactivar «%1$s»</string>
+    <string name="cd_delete_reminder">Eliminar «%1$s»</string>
+    <string name="empty_title">No tienes recordatorios</string>
+    <string name="empty_text">Pulsa «Nuevo» para crear el primero. Te avisaremos a la hora exacta, aunque la app esté cerrada.</string>
+    <string name="delete_dialog_title">¿Eliminar recordatorio?</string>
+    <string name="delete_dialog_text">Se eliminará «%1$s» y se cancelarán sus avisos.</string>
+    <string name="permission_warning_title">Puede que no recibas los avisos</string>
+    <string name="permission_warning_text">Faltan permisos necesarios para que los recordatorios lleguen a su hora.</string>
+    <string name="permission_warning_action">Revisar permisos</string>
+
+    <!-- Acciones comunes -->
+    <string name="action_delete">Eliminar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_accept">Aceptar</string>
+    <string name="action_back">Volver</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_enable">Activar</string>
+    <string name="action_allow">Permitir</string>
+    <string name="action_configure">Configurar</string>
+    <string name="action_open_settings">Abrir ajustes</string>
+    <string name="action_open_app_info">Abrir información de la app</string>
+
+    <!-- Mensajes -->
+    <string name="message_saved">Recordatorio guardado</string>
+    <string name="message_saved_disabled">Recordatorio guardado (desactivado)</string>
+    <string name="message_saved_inexact">Guardado, pero sin permiso de alarmas exactas el aviso puede retrasarse</string>
+    <string name="message_reminder_deleted">Recordatorio eliminado</string>
+    <string name="message_reminder_expired">La fecha de este recordatorio ya ha pasado. Edítalo para elegir una nueva.</string>
+    <string name="message_reminder_not_found">El recordatorio ya no existe</string>
+    <string name="message_generic_error">Se ha producido un error. Inténtalo de nuevo.</string>
+
+    <!-- Edición -->
+    <string name="edit_title_new">Nuevo recordatorio</string>
+    <string name="edit_title_existing">Editar recordatorio</string>
+    <string name="field_title">Mensaje</string>
+    <string name="field_title_hint">Obligatorio. Es el texto de la notificación.</string>
+    <string name="field_description">Descripción (opcional)</string>
+    <string name="section_when">Cuándo</string>
+    <string name="field_date">Fecha</string>
+    <string name="field_start_date">A partir del</string>
+    <string name="field_time">Hora</string>
+    <string name="section_repeat">Repetir</string>
+    <string name="section_status">Estado</string>
+    <string name="field_enabled">Recordatorio activado</string>
+    <string name="error_empty_title">Escribe un mensaje para el recordatorio</string>
+    <string name="error_date_in_past">La fecha y la hora ya han pasado. Elige un momento futuro.</string>
+    <string name="error_no_week_days">Selecciona al menos un día de la semana</string>
+    <string name="preview_next">Próximo aviso: %1$s</string>
+    <string name="preview_disabled">El recordatorio está desactivado y no avisará</string>
+    <string name="cd_selected">seleccionado</string>
+    <string name="cd_not_selected">no seleccionado</string>
+
+    <!-- Posponer -->
+    <string name="snooze_title">Posponer recordatorio</string>
+    <plurals name="snooze_option">
+        <item quantity="one">%1$d minuto</item>
+        <item quantity="many">%1$d minutos</item>
+        <item quantity="other">%1$d minutos</item>
+    </plurals>
+
+    <!-- Ajustes y ayuda -->
+    <string name="settings_title">Ajustes y ayuda</string>
+    <string name="settings_section_permissions">Permisos</string>
+    <string name="settings_section_test">Prueba</string>
+    <string name="settings_section_hyperos">Configurar Xiaomi, Poco y HyperOS</string>
+    <string name="settings_section_limits">Limitaciones</string>
+    <string name="settings_version">Recordatorios %1$s · funciona sin conexión, sin cuentas ni publicidad</string>
+    <string name="status_ok">Correcto</string>
+    <string name="status_missing">Pendiente</string>
+    <string name="status_manual">Revisar</string>
+    <string name="perm_notifications_title">Notificaciones</string>
+    <string name="perm_notifications_text">Necesarias para mostrar los recordatorios. Activa también el sonido y las notificaciones flotantes.</string>
+    <string name="perm_exact_title">Alarmas y recordatorios</string>
+    <string name="perm_exact_text">Permite avisar a la hora exacta. Sin este permiso Android puede retrasar los avisos varios minutos.</string>
+    <string name="perm_battery_title">Optimización de batería</string>
+    <string name="perm_battery_text">Excluir la app de la optimización de batería evita que el sistema retrase o bloquee los avisos.</string>
+    <string name="perm_autostart_title">Inicio automático</string>
+    <string name="perm_autostart_text">En Xiaomi/HyperOS es necesario para volver a programar los recordatorios después de reiniciar. Android no permite comprobarlo desde la app: revísalo manualmente.</string>
+    <string name="perm_xiaomi_battery_title">Ahorro de batería de HyperOS</string>
+    <string name="perm_xiaomi_battery_text">Selecciona «Sin restricciones» para esta app. No se puede comprobar desde la app: revísalo manualmente.</string>
+    <string name="test_text">Crea un recordatorio real para dentro de unos 2 minutos. Bloquea el teléfono y comprueba que el aviso llega a su hora.</string>
+    <string name="action_create_test">Crear recordatorio de prueba</string>
+    <string name="test_reminder_title">Recordatorio de prueba</string>
+    <string name="test_reminder_description">Si ves este aviso, los recordatorios funcionan correctamente.</string>
+    <string name="test_reminder_created">Recordatorio de prueba programado para las %1$s</string>
+    <string name="hyperos_intro">HyperOS limita mucho las apps en segundo plano. Para recibir los recordatorios a su hora, revisa estos ajustes (los nombres pueden variar ligeramente según la versión):</string>
+    <string-array name="hyperos_steps">
+        <item>Notificaciones: Ajustes → Notificaciones y Centro de control → Notificaciones de apps → Recordatorios. Activa «Mostrar notificaciones», «Notificaciones flotantes», «Pantalla de bloqueo» y el sonido.</item>
+        <item>Ahorro de batería: Ajustes → Aplicaciones → Administrar aplicaciones → Recordatorios → Ahorro de batería → «Sin restricciones».</item>
+        <item>Inicio automático: en esa misma pantalla de la app, activa «Inicio automático». Sin él, los recordatorios no se reprograman tras reiniciar hasta que abras la app.</item>
+        <item>Alarmas exactas: Ajustes → Aplicaciones → Permisos especiales → Alarmas y recordatorios → Recordatorios → Permitir (si aparece en la lista).</item>
+        <item>Pantalla de bloqueo: en Recordatorios → Otros permisos, permite «Mostrar en pantalla de bloqueo» para poder posponer sin desbloquear.</item>
+        <item>Opcional: abre la vista de apps recientes, mantén pulsada la tarjeta de Recordatorios y pulsa el candado para que no se cierre al limpiar la memoria.</item>
+        <item>Evita el modo «Ahorro de batería extremo» y no fuerces la detención de la app.</item>
+    </string-array>
+    <string-array name="limitations">
+        <item>Si fuerzas la detención de la app desde Ajustes, Android cancela todas sus alarmas y no la deja volver a ejecutarse sola. Los recordatorios se reprograman la próxima vez que abras la app.</item>
+        <item>Los avisos que debían llegar con el teléfono apagado se muestran al encenderlo (o al abrir la app) como «aviso atrasado», uno por recordatorio, y se programa la siguiente repetición.</item>
+        <item>Los modos No molestar y Ahorro de batería extremo pueden silenciar o retrasar los avisos.</item>
+        <item>Los recordatorios usan la hora local: si cambias de zona horaria, un aviso de las 08:00 seguirá sonando a las 08:00 de la nueva zona. Si una hora no existe por el cambio al horario de verano, el aviso se da una hora más tarde.</item>
+    </string-array>
+</resources>

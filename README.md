@@ -1,202 +1,238 @@
 # Recordatorios
 
-Aplicación Android nativa y personal para crear recordatorios con notificaciones puntuales.
-Funciona sin conexión: no usa servidores, cuentas, Firebase, publicidad ni servicios de pago.
+Aplicación Android para crear y gestionar recordatorios personales. El objetivo del proyecto es tener una app sencilla que permita programar avisos y recibir notificaciones incluso cuando el móvil está bloqueado.
 
-- **APK de depuración:** `app\build\outputs\apk\debug\app-debug.apk`
-  (ruta completa: `C:\Users\RAUL\Desktop\Proyectos\App Notificaciones\app\build\outputs\apk\debug\app-debug.apk`)
-- Paquete: `es.personal.recordatorios` · versión 1.0 · Android 8.0 (API 26) o superior · compilada contra Android 15 (API 35).
+Funciona completamente sin conexión a Internet y no necesita cuentas, servidores externos ni servicios de pago.
 
----
+## Funcionalidades
 
-## 1. Instalar el APK en el teléfono
+- Crear, editar y eliminar recordatorios.
+- Programar recordatorios únicos o recurrentes.
+- Repeticiones diarias, semanales, mensuales, anuales y días personalizados.
+- Activar y desactivar recordatorios.
+- Recibir notificaciones con la aplicación cerrada.
+- Posponer avisos durante 5, 10 o 30 minutos.
+- Marcar recordatorios como completados desde la notificación.
+- Recuperar los recordatorios después de reiniciar el dispositivo.
+- Almacenamiento local de los datos.
 
-1. Copia `app-debug.apk` al teléfono (por USB, Google Drive, Telegram, etc.).
-2. Ábrelo desde el gestor de archivos. HyperOS pedirá permitir **instalar apps de origen desconocido**
-   para esa aplicación (gestor de archivos o navegador): acéptalo.
-3. Si aparece el aviso de seguridad de Xiaomi («app no verificada»), pulsa **Instalar de todos modos**.
-4. Abre **Recordatorios**, concede el permiso de notificaciones y entra en **Ajustes y ayuda**
-   (icono de engranaje) para revisar los permisos (ver sección 4).
-5. Pulsa **Crear recordatorio de prueba**, bloquea el teléfono y comprueba que el aviso llega a los 1-2 minutos.
+## Tecnologías utilizadas
 
-Alternativa por USB (con la depuración USB activada en Opciones de desarrollador):
-
-```powershell
-C:\Users\RAUL\Android\Sdk\platform-tools\adb.exe install -r "app\build\outputs\apk\debug\app-debug.apk"
-```
-
-> **Actualizaciones:** el APK se firma con la clave `app/debug.keystore` incluida en el proyecto. Mientras
-> se conserve ese archivo, las nuevas versiones se instalan encima sin perder los recordatorios.
-> Si se pierde, habría que desinstalar la app (y se perderían los datos).
-
----
-
-## 2. Compilar el proyecto
-
-### Herramientas (ya instaladas en este equipo, en modo portátil, sin permisos de administrador)
-
-| Herramienta | Ubicación |
+| Tecnología | Uso |
 |---|---|
-| JDK 17 (Eclipse Temurin 17.0.21) | `C:\Users\RAUL\Android\jdk17` |
-| Android SDK (platform 35, build-tools 35.0.0, platform-tools) | `C:\Users\RAUL\Android\Sdk` |
-| Gradle 8.11.1 | se descarga automáticamente con el wrapper (`gradlew.bat`) |
+| Kotlin | Lenguaje principal |
+| Jetpack Compose | Interfaz gráfica |
+| Material 3 | Diseño de la aplicación |
+| Room | Base de datos local |
+| AlarmManager | Programación de alarmas |
+| ViewModel | Gestión del estado |
+| Navigation Compose | Navegación entre pantallas |
+| Gradle | Compilación y dependencias |
+| JUnit | Pruebas unitarias |
 
-En otro equipo: instala Android Studio (incluye JDK y SDK) y abre la carpeta del proyecto, o instala
-un JDK 17 y las *command-line tools* del SDK y ajusta `local.properties` (`sdk.dir=...`).
+La aplicación utiliza una arquitectura MVVM y es compatible con Android 8.0 o superior.
 
-### Comandos (PowerShell, desde la carpeta del proyecto)
+## Instalación
+
+Para instalar la aplicación no es necesario tener Android Studio.
+
+El APK generado se encuentra en:
+
+`app/build/outputs/apk/debug/app-debug.apk`
+
+1. Copiar el APK al teléfono mediante USB, Google Drive o cualquier otro método de transferencia de archivos.
+2. Abrir el archivo desde el gestor de archivos del móvil.
+3. Permitir la instalación de aplicaciones de origen desconocido si Android lo solicita.
+4. Instalar y abrir la aplicación.
+5. Conceder los permisos necesarios desde el apartado **Ajustes y ayuda**.
+
+Una vez instalada, se puede eliminar el archivo APK del teléfono.
+
+### Actualizar la aplicación
+
+Para actualizarla basta con generar un nuevo APK e instalarlo sobre la versión anterior.
+
+Es importante conservar la misma clave de firma (`app/debug.keystore`) para poder actualizar la aplicación sin perder los recordatorios almacenados.
+
+## Configuración de permisos
+
+Para que las notificaciones funcionen correctamente en segundo plano, es recomendable revisar los permisos del dispositivo.
+
+La aplicación dispone de un apartado de **Ajustes y ayuda** desde el que se puede consultar el estado de los permisos y acceder a su configuración.
+
+### Xiaomi, Poco y HyperOS
+
+En estos dispositivos es especialmente importante configurar los siguientes ajustes:
+
+| Ajuste | Configuración |
+|---|---|
+| Notificaciones | Permitidas |
+| Notificaciones flotantes | Activadas |
+| Notificaciones en pantalla de bloqueo | Activadas |
+| Sonido | Activado |
+| Ahorro de batería | Sin restricciones |
+| Inicio automático | Activado |
+| Alarmas exactas | Permitidas |
+| Mostrar en pantalla de bloqueo | Permitido |
+
+Para configurar estos permisos:
+
+- **Notificaciones:** Ajustes → Notificaciones → Notificaciones de aplicaciones → Recordatorios.
+- **Batería:** Ajustes → Aplicaciones → Administrar aplicaciones → Recordatorios → Ahorro de batería → Sin restricciones.
+- **Inicio automático:** Ajustes → Aplicaciones → Permisos → Inicio automático en segundo plano.
+- **Alarmas exactas:** Ajustes → Aplicaciones → Permisos especiales → Alarmas y recordatorios.
+- **Pantalla de bloqueo:** Información de la aplicación → Otros permisos → Mostrar en pantalla de bloqueo.
+
+También se puede bloquear la aplicación mediante el candado de la pantalla de aplicaciones recientes para evitar que se cierre al limpiar la memoria.
+
+Los nombres de los ajustes pueden variar dependiendo de la versión de Android o HyperOS.
+
+## Ejecutar el proyecto en local
+
+### Requisitos
+
+- JDK 17.
+- Android SDK 35.
+- Android Studio (recomendado).
+- Gradle Wrapper, incluido en el proyecto.
+
+### Desde Android Studio
+
+1. Clonar o descargar el repositorio.
+2. Abrir la carpeta del proyecto con Android Studio.
+3. Esperar a que Gradle descargue las dependencias.
+4. Seleccionar un emulador o conectar un dispositivo Android.
+5. Ejecutar la aplicación.
+
+Para utilizar un dispositivo físico desde Android Studio es necesario activar la depuración USB.
+
+### Desde la terminal
+
+Si no se utiliza Android Studio, configurar las variables de entorno con las rutas correspondientes a la instalación de Java y Android SDK.
+
+Ejemplo en PowerShell:
 
 ```powershell
-$env:JAVA_HOME = "C:\Users\RAUL\Android\jdk17"
-$env:ANDROID_HOME = "C:\Users\RAUL\Android\Sdk"
-
-.\gradlew.bat testDebugUnitTest   # pruebas unitarias
-.\gradlew.bat assembleDebug       # genera app\build\outputs\apk\debug\app-debug.apk
-.\gradlew.bat lintDebug           # análisis estático (informe en app\build\reports)
+$env:JAVA_HOME = "C:\ruta\al\jdk17"
+$env:ANDROID_HOME = "C:\ruta\al\Android\Sdk"
 ```
 
-### Tecnologías y versiones
+También puede ser necesario configurar la ruta del SDK en el archivo `local.properties`.
 
-Kotlin 2.1.0 · Jetpack Compose (BOM 2024.12.01, Material 3 1.3.1) · Room 2.6.1 (KSP) ·
-Lifecycle/ViewModel 2.8.7 · Navigation Compose 2.8.5 · AGP 8.7.3 · Gradle 8.11.1 (Kotlin DSL y
-catálogo de versiones en `gradle/libs.versions.toml`). Son versiones estables y compatibles entre sí;
-existen versiones más recientes, pero no se han actualizado para no introducir riesgos sin necesidad.
+Generar el APK:
 
----
-
-## 3. Arquitectura
-
-MVVM sencillo con inyección de dependencias manual (`AppContainer`). La interfaz, la persistencia y la
-programación de alarmas están en paquetes separados:
-
-```
-es.personal.recordatorios
-├── RecordatoriosApp, AppContainer, MainActivity
-├── domain/        Lógica pura, sin Android (100 % probada con tests unitarios)
-│   ├── RepeatType, ReminderSchedule
-│   ├── NextOccurrenceCalculator   ← cálculo de la próxima ejecución
-│   └── ReminderValidator
-├── data/          Persistencia (Room)
-│   ├── Reminder (entidad), Converters, ReminderDao, AppDatabase
-│   └── ReminderRepository (implementa ReminderStore)
-├── scheduling/    Alarmas y notificaciones
-│   ├── ReminderManager            ← coordina BD + alarmas + notificaciones
-│   ├── AndroidAlarmScheduler      ← AlarmManager (implementa AlarmScheduling)
-│   ├── ReminderNotifier           ← canal y notificaciones (implementa ReminderNotifications)
-│   └── receivers/  ReminderAlarmReceiver, NotificationActionReceiver, SystemEventsReceiver
-├── system/        PermissionChecker, SystemSettings (accesos a ajustes, incluidos los de Xiaomi)
-└── ui/            Compose: list/, edit/, settings/, snooze/, components/, theme/, format/
+```powershell
+.\gradlew.bat assembleDebug
 ```
 
-### Flujo de un recordatorio
+Ejecutar las pruebas unitarias:
 
-1. **Guardar** (pantalla de edición → `ReminderManager.save`): valida, calcula la próxima ocurrencia,
-   la guarda en Room y programa una alarma exacta con `setExactAndAllowWhileIdle`.
-2. **La alarma salta** → `ReminderAlarmReceiver` (usa `goAsync()`) → `ReminderManager.handleAlarm`:
-   muestra la notificación y, si el recordatorio se repite, calcula la siguiente ocurrencia y programa
-   **una nueva alarma exacta** (no se usan alarmas repetitivas inexactas).
-3. **Acciones de la notificación:** *Hecho*, *Posponer 5 min* y *Posponer…* (diálogo con 5, 10 o
-   30 minutos; Android solo admite 3 botones por notificación). Pulsar la notificación abre el recordatorio.
-4. **Reinicio / cambio de hora / cambio de zona / actualización de la app / cambio del permiso de alarmas
-   exactas** → `SystemEventsReceiver` → `ReminderManager.rescheduleAll`. También se ejecuta al abrir la
-   app, para recuperar alarmas que el sistema haya borrado.
+```powershell
+.\gradlew.bat testDebugUnitTest
+```
 
-### Decisiones importantes para la fiabilidad
+Comprobar posibles problemas en el código:
 
-- **Hora local de pared.** La próxima ocurrencia se guarda como `LocalDateTime` (sin zona) y se convierte
-  a instante solo al programar la alarma. Un recordatorio de las 08:00 sigue sonando a las 08:00 tras
-  cambiar de zona horaria o de horario de verano.
-- **Horario de verano.** Si la hora no existe (p. ej. 02:30 el día que se adelanta el reloj) suena una
-  hora después (03:30); si existe dos veces (día que se retrasa), suena solo la primera vez.
-- **Meses de distinta longitud.** Cada ocurrencia mensual/anual se calcula desde la fecha de inicio:
-  el día 31 suena el 28/29 de febrero, el 30 de abril y vuelve al 31 en marzo. El 29 de febrero anual
-  suena el 28 en años no bisiestos.
-- **Sin duplicados.** Cada alarma lleva una clave con la ocurrencia concreta; el receptor la compara con
-  la base de datos y descarta alarmas obsoletas o repetidas. Además, hay un único identificador de
-  notificación por recordatorio y todas las operaciones se serializan con un `Mutex`.
-- **Avisos vencidos** (teléfono apagado, app detenida, cambio de hora): se muestra **un único aviso
-  atrasado por recordatorio** («Aviso atrasado · programado para …») y se programa la siguiente
-  ocurrencia futura, sin repetir todos los avisos perdidos. Un recordatorio único vencido pasa a *Completado*.
-- **Permisos de alarmas exactas.** Android 12: `SCHEDULE_EXACT_ALARM`. Android 13+: `USE_EXACT_ALARM`
-  (pensado para apps de recordatorios y concedido automáticamente). Si aun así no hay permiso, se usa una
-  alarma inexacta y la app lo advierte.
+```powershell
+.\gradlew.bat lintDebug
+```
 
-### Estados en la pantalla principal
+Instalar la aplicación en un dispositivo conectado mediante USB:
 
-- **Próximos:** activos, ordenados por su próxima ejecución (incluye los pospuestos, con su etiqueta).
-- **Desactivados:** ordenados por la ejecución que tendrían si se activaran.
-- **Completados:** recordatorios únicos que ya avisaron. Para reutilizarlos, edítalos con una fecha nueva.
+```powershell
+.\gradlew.bat installDebug
+```
 
----
+## Estructura del proyecto
 
-## 4. Configurar HyperOS (Poco X6 5G)
+```text
+es.personal.recordatorios/
+├── domain/
+├── data/
+├── scheduling/
+│   └── receivers/
+├── system/
+└── ui/
+    ├── list/
+    ├── edit/
+    ├── settings/
+    ├── snooze/
+    ├── components/
+    ├── format/
+    └── theme/
+```
 
-HyperOS restringe mucho las apps en segundo plano. La pantalla **Ajustes y ayuda** de la app muestra el
-estado de cada permiso y abre directamente cada ajuste. Los nombres pueden variar ligeramente según la versión.
+- `domain`: validación de recordatorios y cálculo de las próximas repeticiones.
+- `data`: entidades, repositorios y acceso a la base de datos Room.
+- `scheduling`: programación de alarmas y gestión de notificaciones.
+- `receivers`: recepción de alarmas, acciones de notificaciones y eventos del sistema.
+- `system`: comprobación de permisos y acceso a los ajustes de Android.
+- `ui`: pantallas y componentes de la interfaz.
 
-1. **Notificaciones:** Ajustes → Notificaciones y Centro de control → Notificaciones de apps →
-   Recordatorios → activa *Mostrar notificaciones*, *Notificaciones flotantes*, *Pantalla de bloqueo* y el sonido.
-2. **Ahorro de batería:** Ajustes → Aplicaciones → Administrar aplicaciones → Recordatorios →
-   Ahorro de batería → **Sin restricciones**.
-3. **Inicio automático:** en esa misma pantalla, activa **Inicio automático**. Sin él, HyperOS no entrega
-   el aviso de arranque y los recordatorios no se reprograman tras reiniciar hasta que abras la app.
-4. **Alarmas exactas:** Ajustes → Aplicaciones → Permisos especiales → Alarmas y recordatorios →
-   Recordatorios → Permitir (en Android 13+ suele estar ya concedido).
-5. **Optimización de batería de Android:** desde la app, botón *Configurar* → *Permitir*.
-6. **Pantalla de bloqueo:** Recordatorios → Otros permisos → *Mostrar en pantalla de bloqueo*, para poder
-   usar *Posponer…* sin desbloquear.
-7. **Opcional:** en la vista de apps recientes, mantén pulsada la tarjeta de Recordatorios y pulsa el
-   candado para que no se cierre al limpiar la memoria.
-8. Evita el **Ahorro de batería extremo** y no uses **Forzar detención** con esta app.
+## Cómo funciona
 
-La app no intenta saltarse ninguna restricción: solo comprueba permisos y abre las pantallas de ajustes
-para que el usuario decida.
+Cuando se crea un recordatorio, la aplicación guarda sus datos en Room y programa una alarma mediante `AlarmManager`.
 
----
+Al llegar la hora programada, se muestra una notificación desde la que se puede completar o posponer el recordatorio.
 
-## 5. Pruebas realizadas
+Si el recordatorio es recurrente, se calcula automáticamente la siguiente fecha y se programa una nueva alarma.
 
-**Ejecutadas de verdad en este equipo:**
+La aplicación también tiene en cuenta situaciones como:
 
-- `testDebugUnitTest`: **64 pruebas unitarias, 0 fallos** (JVM, sin dispositivo):
-  - `NextOccurrenceCalculatorTest` (37): una vez (futuro, pasado, minuto actual), diario (cambio de día,
-    de año, medianoche, 29 de febrero), semanal, días personalizados (L-X-V, un solo día, inicio futuro,
-    sin días), mensual (31 → 28/29 de febrero, → 30 de abril, vuelta al 31, años después), anual
-    (29 de febrero en años no bisiestos y bisiestos), horario de verano (hueco y solapamiento en
-    Europe/Madrid, 23 h reales entre dos avisos de las 08:00) y cambio de zona horaria.
-  - `ReminderValidatorTest` (7): título vacío, fecha pasada, minuto actual, días vacíos, errores múltiples.
-  - `ReminderManagerTest` (20, con dobles en memoria): programación, alarma recibida dos veces (un solo
-    aviso), alarma obsoleta tras editar, único que se completa, desactivado/eliminado ignorados, alarma
-    con retraso, posponer y «Hecho», activar/desactivar, reinicio, avisos vencidos sin repetición, cambio
-    de zona horaria y aviso de alarmas inexactas.
-- `assembleDebug`: compilación correcta y APK generado y firmado (verificado con `apksigner` y `aapt2`).
-- `lintDebug`: 0 errores. Las advertencias restantes solo indican que existen versiones más nuevas de
-  algunas dependencias.
+- Cambios de hora y zona horaria.
+- Meses con diferente número de días.
+- Años bisiestos.
+- Reinicios del dispositivo.
+- Recordatorios vencidos mientras el teléfono estaba apagado.
+- Prevención de notificaciones duplicadas.
 
-**No realizadas:** la app **no se ha ejecutado en un dispositivo ni en un emulador** (no había ningún
-teléfono conectado y no se instaló un emulador). No se ha comprobado aún en el Poco X6 5G la interfaz, la
-entrega de notificaciones con la pantalla bloqueada ni el comportamiento tras reiniciar. Usa el botón
-*Crear recordatorio de prueba* para comprobarlo.
+Los recordatorios se organizan en tres apartados: próximos, desactivados y completados.
 
-### Prueba manual recomendada en el teléfono
+## Pruebas
 
-1. Revisa todos los permisos en *Ajustes y ayuda*.
-2. Crea un recordatorio de prueba, bloquea el teléfono y espera el aviso.
-3. Prueba *Hecho*, *Posponer 5 min* y *Posponer…* (10 o 30 minutos).
-4. Crea un recordatorio para dentro de 10 minutos, reinicia el teléfono y comprueba que llega.
-5. Cierra la app desde recientes (sin forzar la detención) y comprueba que los avisos siguen llegando.
+Resultados de las pruebas realizadas durante el desarrollo:
 
----
+| Prueba | Resultado |
+|---|---|
+| Cálculo de repeticiones | 37 pruebas superadas |
+| Validación de recordatorios | 7 pruebas superadas |
+| Gestión de recordatorios y alarmas | 20 pruebas superadas |
+| Compilación del APK | Correcta |
+| Análisis estático (Lint) | 0 errores |
 
-## 6. Limitaciones conocidas
+En total, se han superado 64 pruebas unitarias.
 
-- **Forzar detención:** Android cancela todas las alarmas de la app y no le permite volver a ejecutarse
-  hasta que el usuario la abra. Los recordatorios se reprograman (y se muestran los vencidos) al abrirla.
-- **Inicio automático de Xiaomi:** si está desactivado, el sistema no avisa a la app al reiniciar; las
-  alarmas se recuperan al abrir la app. Android no permite comprobar este ajuste desde la app.
-- **Reposo profundo (Doze):** Android limita la frecuencia de alarmas de una misma app; si varios
-  recordatorios coinciden en el mismo minuto con el teléfono en reposo, alguno podría llegar con algo de retraso.
-- **No molestar** y **Ahorro de batería extremo** pueden silenciar o retrasar los avisos.
-- Varias repeticiones perdidas con el teléfono apagado generan un único aviso atrasado por recordatorio.
-- El selector de fecha usa el idioma del sistema para los nombres de meses y días.
-- El APK es de depuración (sin minificar, ~10 MB). Funciona igual, pero no está optimizado para publicarse.
+Queda pendiente completar las pruebas de funcionamiento en dispositivos físicos.
+
+### Comprobación manual
+
+Para comprobar que la aplicación funciona correctamente:
+
+1. Revisar los permisos desde Ajustes y ayuda.
+2. Crear un recordatorio de prueba.
+3. Bloquear el teléfono y esperar a recibir la notificación.
+4. Comprobar las opciones de completar y posponer.
+5. Crear otro recordatorio y reiniciar el dispositivo antes de que suene.
+6. Comprobar que los avisos llegan con la aplicación cerrada y sin conexión a Internet.
+
+## Limitaciones
+
+- Forzar la detención de la aplicación cancela las alarmas hasta que se vuelve a abrir.
+- El ahorro de batería extremo puede retrasar las notificaciones.
+- El modo No molestar puede silenciar los avisos.
+- En dispositivos Xiaomi y Poco es recomendable activar el inicio automático.
+- Android puede retrasar algunas alarmas cuando el dispositivo está en reposo profundo.
+- Si se pierden varias repeticiones mientras el teléfono está apagado, se genera un único aviso atrasado por recordatorio.
+- El APK actual es una versión de depuración, no una versión de producción preparada para Google Play.
+
+## Información del proyecto
+
+- Versión: 1.0.
+- Android mínimo: 8.0 (API 26).
+- Android SDK de compilación: 35.
+- Paquete: `es.personal.recordatorios`.
+
+## Autor
+
+Desarrollado por como proyecto personal para aprender desarrollo de aplicaciones Android con Kotlin
+[GitHub](https://github.com/RaulValAlc) · [Portfolio](https://raulvalalc.netlify.app/) · [LinkedIn](https://www.linkedin.com/in/rvaleroalc)

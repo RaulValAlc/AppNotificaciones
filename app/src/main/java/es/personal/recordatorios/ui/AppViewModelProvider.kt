@@ -11,10 +11,12 @@ import es.personal.recordatorios.RecordatoriosApp
 import es.personal.recordatorios.ui.edit.ReminderEditViewModel
 import es.personal.recordatorios.ui.list.ReminderListViewModel
 import es.personal.recordatorios.ui.settings.SettingsViewModel
+import es.personal.recordatorios.ui.tasks.TaskListViewModel
 
 /** Fábrica de ViewModels con las dependencias del [AppContainer]. */
 object AppViewModelProvider {
     val Factory: ViewModelProvider.Factory = viewModelFactory {
+        initializer { TaskListViewModel(container().taskRepository) }
         initializer {
             val c = container()
             ReminderListViewModel(c.repository, c.reminderManager, c.permissionChecker)

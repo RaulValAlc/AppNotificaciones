@@ -60,6 +60,9 @@ class ReminderNotifier(private val context: Context) : ReminderNotifications {
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setAutoCancel(true)
+            // Un grupo por recordatorio: si no, Android junta los avisos simultáneos y, al tocar el conjunto,
+            // abre la app sin ir a ninguno y los descarta todos.
+            .setGroup("reminder_${reminder.id}")
             .setWhen(System.currentTimeMillis())
             .setShowWhen(true)
             .setContentIntent(openReminderIntent(reminder.id))

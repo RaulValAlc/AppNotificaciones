@@ -48,18 +48,60 @@
     <string name="repeat_desc_weekend">Fines de semana</string>
     <string name="repeat_monthly_short_months_hint"> (el último día en los meses más cortos)</string>
 
+    <!-- Navegación -->
+    <string name="tab_tasks">Tareas</string>
+    <string name="tab_reminders">Recordatorios</string>
+    <string name="cd_permissions_issue">faltan permisos</string>
+
+    <!-- Tareas -->
+    <plurals name="tasks_pending_label">
+        <item quantity="one">tarea\npendiente</item>
+        <item quantity="many">tareas\npendientes</item>
+        <item quantity="other">tareas\npendientes</item>
+    </plurals>
+    <plurals name="tasks_pending_count">
+        <item quantity="one">%1$d pendiente</item>
+        <item quantity="many">%1$d pendientes</item>
+        <item quantity="other">%1$d pendientes</item>
+    </plurals>
+    <string name="tasks_title">Tareas</string>
+    <string name="tasks_all_done">Todo hecho</string>
+    <string name="tasks_empty_title">Lista despejada</string>
+    <string name="tasks_empty_text">Escribe abajo lo que tengas en mente.</string>
+    <string name="tasks_completed">Completadas</string>
+    <string name="tasks_clear_completed">Borrar todas</string>
+    <string name="task_add_hint">Añadir una tarea</string>
+    <string name="task_edit_hint">Nombre de la tarea</string>
+    <string name="action_add_task">Añadir tarea</string>
+    <string name="action_save_task">Guardar cambios</string>
+    <string name="action_cancel_edit">Cancelar edición</string>
+    <string name="action_delete_task">Eliminar tarea</string>
+    <string name="action_edit">Editar</string>
+    <string name="action_move_up">Subir</string>
+    <string name="action_move_down">Bajar</string>
+    <string name="action_undo">Deshacer</string>
+    <plurals name="message_tasks_deleted">
+        <item quantity="one">Tarea eliminada</item>
+        <item quantity="many">%1$d tareas eliminadas</item>
+        <item quantity="other">%1$d tareas eliminadas</item>
+    </plurals>
+
     <!-- Lista -->
+    <plurals name="reminders_active_label">
+        <item quantity="one">recordatorio\nactivo</item>
+        <item quantity="many">recordatorios\nactivos</item>
+        <item quantity="other">recordatorios\nactivos</item>
+    </plurals>
     <string name="action_new_reminder">Nuevo</string>
     <string name="section_pending">Próximos</string>
     <string name="section_disabled">Desactivados</string>
     <string name="section_completed">Completados</string>
     <string name="status_completed">Completado</string>
-    <string name="status_disabled">Desactivado</string>
     <string name="status_snoozed_until">Pospuesto hasta las %1$s</string>
     <string name="cd_toggle_reminder">Activar o desactivar «%1$s»</string>
     <string name="cd_delete_reminder">Eliminar «%1$s»</string>
     <string name="empty_title">No tienes recordatorios</string>
-    <string name="empty_text">Pulsa «Nuevo» para crear el primero. Te avisaremos a la hora exacta, aunque la app esté cerrada.</string>
+    <string name="empty_text">Crea uno y te avisará a su hora, aunque la app esté cerrada.</string>
     <string name="delete_dialog_title">¿Eliminar recordatorio?</string>
     <string name="delete_dialog_text">Se eliminará «%1$s» y se cancelarán sus avisos.</string>
     <string name="permission_warning_title">Puede que no recibas los avisos</string>
@@ -91,7 +133,6 @@
     <string name="edit_title_new">Nuevo recordatorio</string>
     <string name="edit_title_existing">Editar recordatorio</string>
     <string name="field_title">Mensaje</string>
-    <string name="field_title_hint">Obligatorio. Es el texto de la notificación.</string>
     <string name="field_description">Descripción (opcional)</string>
     <string name="section_when">Cuándo</string>
     <string name="field_date">Fecha</string>
@@ -119,6 +160,9 @@
     <!-- Ajustes y ayuda -->
     <string name="settings_title">Ajustes y ayuda</string>
     <string name="settings_section_permissions">Permisos</string>
+    <string name="settings_section_help">Ayuda</string>
+    <string name="cd_expanded">desplegado</string>
+    <string name="cd_collapsed">plegado</string>
     <string name="settings_section_test">Prueba</string>
     <string name="settings_section_hyperos">Configurar Xiaomi, Poco y HyperOS</string>
     <string name="settings_section_limits">Limitaciones</string>

@@ -1,19 +1,23 @@
 package es.personal.recordatorios.ui.edit
 
 import android.widget.Toast
-import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -25,10 +29,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.DateRange
-import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -43,6 +46,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.SnackbarHost
@@ -53,6 +57,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
@@ -64,7 +69,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -82,7 +86,9 @@ import es.personal.recordatorios.domain.RepeatType
 import es.personal.recordatorios.domain.ValidationError
 import es.personal.recordatorios.ui.AppViewModelProvider
 import es.personal.recordatorios.ui.components.SectionHeader
+import es.personal.recordatorios.ui.components.pressScale
 import es.personal.recordatorios.ui.format.ReminderFormatter
+import es.personal.recordatorios.ui.theme.card
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
@@ -115,28 +121,31 @@ fun ReminderEditScreen(
         }
     }
 
+    val background = MaterialTheme.colorScheme.background
     Scaffold(
+        containerColor = background,
         topBar = {
             TopAppBar(
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = background),
                 title = {
                     Text(stringResource(if (state.isNew) R.string.edit_title_new else R.string.edit_title_existing))
                 },
                 navigationIcon = {
                     IconButton(onClick = onDone) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back))
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.action_back))
                     }
                 },
                 actions = {
                     if (!state.isNew) {
                         IconButton(onClick = { showDeleteDialog = true }) {
-                            Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.action_delete))
+                            Icon(Icons.Rounded.Delete, contentDescription = stringResource(R.string.action_delete))
                         }
                     }
                 },
             )
         },
         bottomBar = {
-            Surface(tonalElevation = 3.dp) {
+            Surface(color = background) {
                 Box(
                     Modifier
                         .fillMaxWidth()
@@ -145,15 +154,18 @@ fun ReminderEditScreen(
                         .padding(horizontal = 16.dp, vertical = 12.dp),
                     contentAlignment = Alignment.Center,
                 ) {
+                    val interaction = remember { MutableInteractionSource() }
                     Button(
                         onClick = viewModel::save,
+                        interactionSource = interaction,
                         enabled = !state.isSaving && !state.isLoading,
                         modifier = Modifier
                             .widthIn(max = 640.dp)
                             .fillMaxWidth()
-                            .height(52.dp),
+                            .height(56.dp)
+                            .pressScale(interaction),
                     ) {
-                        Icon(Icons.Filled.Check, contentDescription = null)
+                        Icon(Icons.Rounded.Check, contentDescription = null)
                         Spacer(Modifier.width(8.dp))
                         Text(stringResource(R.string.action_save))
                     }
@@ -209,7 +221,7 @@ fun ReminderEditScreen(
     if (showDeleteDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
-            icon = { Icon(Icons.Filled.Delete, contentDescription = null) },
+            icon = { Icon(Icons.Rounded.Delete, contentDescription = null) },
             title = { Text(stringResource(R.string.delete_dialog_title)) },
             text = { Text(stringResource(R.string.delete_dialog_text, state.title)) },
             confirmButton = {
@@ -250,39 +262,58 @@ private fun EditForm(
             onValueChange = viewModel::onTitleChange,
             label = { Text(stringResource(R.string.field_title)) },
             isError = titleError,
-            supportingText = {
-                Text(stringResource(if (titleError) R.string.error_empty_title else R.string.field_title_hint))
+            supportingText = if (titleError) {
+                { Text(stringResource(R.string.error_empty_title)) }
+            } else {
+                null
             },
+            textStyle = MaterialTheme.typography.titleLarge,
+            shape = MaterialTheme.shapes.medium,
+            colors = fieldColors(),
             maxLines = 3,
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
             modifier = Modifier.fillMaxWidth(),
         )
+        Spacer(Modifier.height(8.dp))
         OutlinedTextField(
             value = state.description,
             onValueChange = viewModel::onDescriptionChange,
             label = { Text(stringResource(R.string.field_description)) },
-            minLines = 2,
+            shape = MaterialTheme.shapes.medium,
+            colors = fieldColors(),
             maxLines = 5,
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
             modifier = Modifier.fillMaxWidth(),
         )
 
         SectionHeader(stringResource(R.string.section_when))
-        Card(shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
-            PickerRow(
-                imageVector = Icons.Filled.DateRange,
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .height(IntrinsicSize.Min),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            PickerTile(
+                label = stringResource(R.string.field_time),
+                onClick = onPickTime,
+                modifier = Modifier.weight(0.46f),
+            ) {
+                Text(
+                    ReminderFormatter.time(state.time),
+                    style = MaterialTheme.typography.displaySmall,
+                    color = MaterialTheme.colorScheme.tertiary,
+                    maxLines = 1,
+                )
+            }
+            PickerTile(
                 label = stringResource(
                     if (state.repeatType == RepeatType.ONCE) R.string.field_date else R.string.field_start_date,
                 ),
-                value = ReminderFormatter.longDate(state.date),
                 onClick = onPickDate,
-            )
-            PickerRow(
-                iconRes = R.drawable.ic_schedule,
-                label = stringResource(R.string.field_time),
-                value = ReminderFormatter.time(state.time),
-                onClick = onPickTime,
-            )
+                modifier = Modifier.weight(0.54f),
+            ) {
+                Text(ReminderFormatter.longDate(state.date), style = MaterialTheme.typography.titleMedium)
+            }
         }
 
         SectionHeader(stringResource(R.string.section_repeat))
@@ -294,7 +325,7 @@ private fun EditForm(
                     onClick = { viewModel.onRepeatTypeChange(type) },
                     label = { Text(ReminderFormatter.repeatTypeLabel(context, type)) },
                     leadingIcon = if (selected) {
-                        { Icon(Icons.Filled.Check, contentDescription = null, Modifier.size(FilterChipDefaults.IconSize)) }
+                        { Icon(Icons.Rounded.Check, contentDescription = null, Modifier.size(FilterChipDefaults.IconSize)) }
                     } else {
                         null
                     },
@@ -308,7 +339,8 @@ private fun EditForm(
                 showError = ValidationError.NO_WEEK_DAYS in errors,
             )
         }
-        if (state.repeatType != RepeatType.ONCE && state.repeatType != RepeatType.CUSTOM_DAYS) {
+        // En el resto de casos la opción elegida ya lo dice todo.
+        if (state.repeatType in setOf(RepeatType.WEEKLY, RepeatType.MONTHLY, RepeatType.YEARLY)) {
             Text(
                 ReminderFormatter.repeatDescription(context, state.schedule) +
                     if (state.repeatType == RepeatType.MONTHLY && state.date.dayOfMonth > 28) {
@@ -323,9 +355,13 @@ private fun EditForm(
         }
 
         SectionHeader(stringResource(R.string.section_status))
-        Card(shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
+        Card(
+            shape = MaterialTheme.shapes.medium,
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.card),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
             Row(
-                Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                Modifier.padding(horizontal = 18.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
@@ -380,32 +416,42 @@ private fun NextOccurrencePreview(state: ReminderEditUiState) {
     }
 }
 
+/** Ficha pulsable que abre un selector (hora o fecha). */
 @Composable
-private fun PickerRow(
+private fun PickerTile(
     label: String,
-    value: String,
     onClick: () -> Unit,
-    imageVector: ImageVector? = null,
-    @DrawableRes iconRes: Int? = null,
+    modifier: Modifier = Modifier,
+    value: @Composable () -> Unit,
 ) {
-    TextButton(
+    val interaction = remember { MutableInteractionSource() }
+    Surface(
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth(),
+        interactionSource = interaction,
         shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.card,
+        modifier = modifier
+            .fillMaxHeight()
+            .heightIn(min = 104.dp)
+            .pressScale(interaction),
     ) {
-        Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            when {
-                imageVector != null -> Icon(imageVector, contentDescription = null)
-                iconRes != null -> Icon(painterResource(iconRes), contentDescription = null)
-            }
-            Spacer(Modifier.width(16.dp))
-            Column(Modifier.weight(1f)) {
-                Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(value, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
-            }
+        Column(
+            Modifier.padding(horizontal = 18.dp, vertical = 14.dp),
+            verticalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            value()
         }
     }
 }
+
+@Composable
+private fun fieldColors() = OutlinedTextFieldDefaults.colors(
+    focusedContainerColor = MaterialTheme.colorScheme.card,
+    unfocusedContainerColor = MaterialTheme.colorScheme.card,
+    errorContainerColor = MaterialTheme.colorScheme.card,
+    unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
+)
 
 @Composable
 private fun WeekDaySelector(selected: Set<DayOfWeek>, onToggle: (DayOfWeek) -> Unit, showError: Boolean) {
@@ -415,15 +461,19 @@ private fun WeekDaySelector(selected: Set<DayOfWeek>, onToggle: (DayOfWeek) -> U
             DayOfWeek.entries.forEach { day ->
                 val isSelected = day in selected
                 val scheme = MaterialTheme.colorScheme
+                val interaction = remember { MutableInteractionSource() }
+                val container by animateColorAsState(if (isSelected) scheme.primary else scheme.card, label = "day")
                 val dayName = ReminderFormatter.dayName(day)
                 val stateText = stringResource(if (isSelected) R.string.cd_selected else R.string.cd_not_selected)
                 Surface(
                     onClick = { onToggle(day) },
                     shape = CircleShape,
-                    color = if (isSelected) scheme.primary else scheme.surfaceContainerHighest,
+                    interactionSource = interaction,
+                    color = container,
                     contentColor = if (isSelected) scheme.onPrimary else scheme.onSurfaceVariant,
                     modifier = Modifier
                         .size(42.dp)
+                        .pressScale(interaction, 0.88f)
                         .semantics {
                             role = Role.Checkbox
                             contentDescription = dayName

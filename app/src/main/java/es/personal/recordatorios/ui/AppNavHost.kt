@@ -8,6 +8,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -15,12 +18,13 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import es.personal.recordatorios.ui.edit.ReminderEditScreen
-import es.personal.recordatorios.ui.list.ReminderListScreen
+import es.personal.recordatorios.ui.home.HomeScreen
+import es.personal.recordatorios.ui.home.HomeTab
 import es.personal.recordatorios.ui.settings.SettingsScreen
 import kotlinx.coroutines.flow.StateFlow
 
 object Routes {
-    const val LIST = "list"
+    const val HOME = "home"
     const val SETTINGS = "settings"
     const val ARG_REMINDER_ID = "reminderId"
     const val EDIT = "edit?$ARG_REMINDER_ID={$ARG_REMINDER_ID}"
@@ -35,13 +39,15 @@ fun AppNavHost(
     onReminderOpened: () -> Unit,
 ) {
     val navController = rememberNavController()
+    var selectedTab by rememberSaveable { mutableStateOf(HomeTab.TASKS) }
     val pendingReminder by reminderToOpen.collectAsState()
 
-    // Apertura desde una notificación: se muestra el recordatorio sobre la lista.
+    // Apertura desde una notificación: se muestra el recordatorio sobre su lista.
     LaunchedEffect(pendingReminder) {
         val id = pendingReminder ?: return@LaunchedEffect
+        selectedTab = HomeTab.REMINDERS
         navController.navigate(Routes.edit(id)) {
-            popUpTo(Routes.LIST)
+            popUpTo(Routes.HOME)
             launchSingleTop = true
         }
         onReminderOpened()
@@ -49,14 +55,16 @@ fun AppNavHost(
 
     NavHost(
         navController = navController,
-        startDestination = Routes.LIST,
+        startDestination = Routes.HOME,
         enterTransition = { fadeIn() + slideInHorizontally { it / 8 } },
         exitTransition = { fadeOut() },
         popEnterTransition = { fadeIn() },
         popExitTransition = { fadeOut() + slideOutHorizontally { it / 8 } },
     ) {
-        composable(Routes.LIST) {
-            ReminderListScreen(
+        composable(Routes.HOME) {
+            HomeScreen(
+                selectedTab = selectedTab,
+                onSelectTab = { selectedTab = it },
                 onAddReminder = { navController.navigate(Routes.edit()) },
                 onEditReminder = { id -> navController.navigate(Routes.edit(id)) },
                 onOpenSettings = { navController.navigate(Routes.SETTINGS) },

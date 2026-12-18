@@ -5,6 +5,9 @@ import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,7 +23,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -35,17 +39,24 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -57,6 +68,7 @@ import es.personal.recordatorios.system.SystemSettings
 import es.personal.recordatorios.ui.AppViewModelProvider
 import es.personal.recordatorios.ui.components.SectionHeader
 import es.personal.recordatorios.ui.components.StatusBadge
+import es.personal.recordatorios.ui.theme.card
 
 private enum class CheckStatus { OK, MISSING, MANUAL }
 
@@ -85,13 +97,16 @@ fun SettingsScreen(
         if (!granted) SystemSettings.openNotificationSettings(context)
     }
 
+    val background = MaterialTheme.colorScheme.background
     Scaffold(
+        containerColor = background,
         topBar = {
             TopAppBar(
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = background),
                 title = { Text(stringResource(R.string.settings_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back))
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.action_back))
                     }
                 },
             )
@@ -110,7 +125,7 @@ fun SettingsScreen(
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 16.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 SectionHeader(stringResource(R.string.settings_section_permissions))
                 PermissionRow(
@@ -175,8 +190,8 @@ fun SettingsScreen(
                     }
                 }
 
-                SectionHeader(stringResource(R.string.settings_section_hyperos))
-                InfoCard {
+                SectionHeader(stringResource(R.string.settings_section_help))
+                ExpandableCard(stringResource(R.string.settings_section_hyperos)) {
                     Text(stringResource(R.string.hyperos_intro), style = MaterialTheme.typography.bodyMedium)
                     Spacer(Modifier.height(8.dp))
                     stringArrayResource(R.array.hyperos_steps).forEachIndexed { index, step ->
@@ -196,8 +211,7 @@ fun SettingsScreen(
                     }
                 }
 
-                SectionHeader(stringResource(R.string.settings_section_limits))
-                InfoCard {
+                ExpandableCard(stringResource(R.string.settings_section_limits)) {
                     stringArrayResource(R.array.limitations).forEachIndexed { index, text ->
                         if (index > 0) HorizontalDivider(Modifier.padding(vertical = 8.dp))
                         Text(text, style = MaterialTheme.typography.bodyMedium)
@@ -241,8 +255,9 @@ private fun PermissionRow(
                     Text(title, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                     StatusBadge(statusText, container, content)
                 }
-                Text(description, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+                // Si ya está concedido no hace falta explicar para qué sirve.
                 if (status != CheckStatus.OK) {
+                    Text(description, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
                     FilledTonalButton(onClick = onAction) { Text(actionLabel) }
                 }
             }
@@ -251,16 +266,45 @@ private fun PermissionRow(
 }
 
 @Composable
-private fun InfoCard(containerColor: Color = Color.Unspecified, content: @Composable () -> Unit) {
+private fun InfoCard(content: @Composable () -> Unit) {
     Card(
         shape = MaterialTheme.shapes.medium,
-        colors = if (containerColor == Color.Unspecified) {
-            CardDefaults.cardColors()
-        } else {
-            CardDefaults.cardColors(containerColor = containerColor)
-        },
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.card),
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Column(Modifier.padding(16.dp)) { content() }
+        Column(Modifier.padding(18.dp)) { content() }
+    }
+}
+
+/** Tarjeta plegada por defecto: deja los textos largos de ayuda a un toque, sin recargar la pantalla. */
+@Composable
+private fun ExpandableCard(title: String, content: @Composable () -> Unit) {
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    val rotation by animateFloatAsState(if (expanded) 180f else 0f, label = "chevron")
+    val stateText = stringResource(if (expanded) R.string.cd_expanded else R.string.cd_collapsed)
+    Card(
+        shape = MaterialTheme.shapes.medium,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.card),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .clickable(role = Role.Button) { expanded = !expanded }
+                .semantics { stateDescription = stateText }
+                .padding(18.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(title, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+            Icon(
+                Icons.Rounded.KeyboardArrowDown,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.graphicsLayer { rotationZ = rotation },
+            )
+        }
+        AnimatedVisibility(visible = expanded) {
+            Column(Modifier.padding(start = 18.dp, end = 18.dp, bottom = 18.dp)) { content() }
+        }
     }
 }

@@ -1,10 +1,19 @@
 # Recordatorios
 
-Aplicación Android para crear y gestionar recordatorios personales. El objetivo del proyecto es tener una app sencilla que permita programar avisos y recibir notificaciones incluso cuando el móvil está bloqueado.
+Aplicación Android para gestionar tareas y recordatorios personales. El objetivo del proyecto es tener una app sencilla que permita apuntar tareas, programar avisos y recibir notificaciones incluso cuando el móvil está bloqueado.
 
 Funciona completamente sin conexión a Internet y no necesita cuentas, servidores externos ni servicios de pago.
 
 ## Funcionalidades
+
+### Tareas
+
+- Añadir, editar, completar y eliminar tareas sin fecha ni avisos.
+- Recuperar tareas completadas o borrarlas todas a la vez.
+- Reordenar manteniendo pulsada una tarea y arrastrándola.
+- Deslizar a la izquierda para eliminar, con opción de deshacer.
+
+### Recordatorios
 
 - Crear, editar y eliminar recordatorios.
 - Programar recordatorios únicos o recurrentes.
@@ -28,7 +37,7 @@ Funciona completamente sin conexión a Internet y no necesita cuentas, servidore
 | ViewModel | Gestión del estado |
 | Navigation Compose | Navegación entre pantallas |
 | Gradle | Compilación y dependencias |
-| JUnit | Pruebas unitarias |
+| JUnit | Pruebas unitarias e instrumentadas |
 
 La aplicación utiliza una arquitectura MVVM y es compatible con Android 8.0 o superior.
 
@@ -36,9 +45,9 @@ La aplicación utiliza una arquitectura MVVM y es compatible con Android 8.0 o s
 
 Para instalar la aplicación no es necesario tener Android Studio.
 
-El APK generado se encuentra en:
+El APK no se incluye en el repositorio. Se genera con `.\gradlew.bat assembleRelease` y queda en:
 
-`app/build/outputs/apk/debug/app-debug.apk`
+`app/build/outputs/apk/release/app-release.apk`
 
 1. Copiar el APK al teléfono mediante USB, Google Drive o cualquier otro método de transferencia de archivos.
 2. Abrir el archivo desde el gestor de archivos del móvil.
@@ -52,7 +61,9 @@ Una vez instalada, se puede eliminar el archivo APK del teléfono.
 
 Para actualizarla basta con generar un nuevo APK e instalarlo sobre la versión anterior.
 
-Es importante conservar la misma clave de firma (`app/debug.keystore`) para poder actualizar la aplicación sin perder los recordatorios almacenados.
+Es importante conservar la misma clave de firma (`app/debug.keystore`) para poder actualizar la aplicación sin perder los datos almacenados. No hay que desinstalar la versión anterior, y cada versión nueva debe aumentar `versionCode` en `app/build.gradle.kts`.
+
+La versión 2.0 añade la tabla de tareas mediante una migración de Room que conserva los recordatorios de la 1.0.
 
 ## Configuración de permisos
 
@@ -122,13 +133,23 @@ También puede ser necesario configurar la ruta del SDK en el archivo `local.pro
 Generar el APK:
 
 ```powershell
-.\gradlew.bat assembleDebug
+.\gradlew.bat assembleRelease   # optimizado
+.\gradlew.bat assembleDebug     # depuración
 ```
 
 Ejecutar las pruebas unitarias:
 
 ```powershell
 .\gradlew.bat testDebugUnitTest
+```
+
+Ejecutar las pruebas instrumentadas en un emulador (`connectedAndroidTest` desinstala la aplicación al terminar; así se conservan sus datos):
+
+```powershell
+.\gradlew.bat assembleDebug assembleDebugAndroidTest
+adb install -r app\build\outputs\apk\debug\app-debug.apk
+adb install -r -t app\build\outputs\apk\androidTest\debug\app-debug-androidTest.apk
+adb shell am instrument -w es.personal.recordatorios.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
 Comprobar posibles problemas en el código:
@@ -153,6 +174,8 @@ es.personal.recordatorios/
 │   └── receivers/
 ├── system/
 └── ui/
+    ├── home/
+    ├── tasks/
     ├── list/
     ├── edit/
     ├── settings/
@@ -197,10 +220,13 @@ Resultados de las pruebas realizadas durante el desarrollo:
 | Cálculo de repeticiones | 37 pruebas superadas |
 | Validación de recordatorios | 7 pruebas superadas |
 | Gestión de recordatorios y alarmas | 20 pruebas superadas |
+| Nombres de tareas | 3 pruebas superadas |
+| Migración, datos y pantalla de tareas (emulador) | 18 pruebas superadas |
+| Actualización de la 1.0 a la 2.0 (emulador) | Correcta |
 | Compilación del APK | Correcta |
 | Análisis estático (Lint) | 0 errores |
 
-En total, se han superado 64 pruebas unitarias.
+En total, se han superado 67 pruebas unitarias y 18 instrumentadas.
 
 Queda pendiente completar las pruebas de funcionamiento en dispositivos físicos.
 
@@ -223,11 +249,11 @@ Para comprobar que la aplicación funciona correctamente:
 - En dispositivos Xiaomi y Poco es recomendable activar el inicio automático.
 - Android puede retrasar algunas alarmas cuando el dispositivo está en reposo profundo.
 - Si se pierden varias repeticiones mientras el teléfono está apagado, se genera un único aviso atrasado por recordatorio.
-- El APK actual es una versión de depuración, no una versión de producción preparada para Google Play.
+- El APK está optimizado, pero se firma con la clave de depuración del proyecto, por lo que no está preparado para Google Play.
 
 ## Información del proyecto
 
-- Versión: 1.0.
+- Versión: 2.0.
 - Android mínimo: 8.0 (API 26).
 - Android SDK de compilación: 35.
 - Paquete: `es.personal.recordatorios`.

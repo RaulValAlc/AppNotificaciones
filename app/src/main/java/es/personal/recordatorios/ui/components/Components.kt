@@ -60,9 +60,9 @@ fun SectionHeader(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
         style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.primary,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = modifier
-            .padding(top = 16.dp, bottom = 8.dp, start = 4.dp)
+            .padding(top = 16.dp, bottom = 6.dp, start = 4.dp)
             .semantics { heading() },
     )
 }
